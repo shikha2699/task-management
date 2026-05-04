@@ -1,0 +1,333 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.45;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #eef2ff 0%, #f8fafc 45%, #f8fafc 100%);
+  color: #0f172a;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1100px, 92vw);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.app-header {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+.app-header p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+}
+
+.view-nav {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.view-link {
+  text-decoration: none;
+  color: #334155;
+  background: #fff;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+}
+
+.view-link.active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #64748b;
+}
+
+.stat-count {
+  margin: 0.2rem 0 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.stat-card.pending {
+  box-shadow: inset 0 0 0 1px #f59e0b33;
+}
+
+.stat-card.progress {
+  box-shadow: inset 0 0 0 1px #0ea5e933;
+}
+
+.stat-card.completed {
+  box-shadow: inset 0 0 0 1px #22c55e33;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.toolbar h2 {
+  margin: 0;
+}
+
+.toolbar p {
+  margin: 0.15rem 0 0;
+  color: #64748b;
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+}
+
+.toolbar-controls label {
+  display: grid;
+  gap: 0.25rem;
+  color: #475569;
+  font-size: 0.84rem;
+}
+
+select,
+input,
+textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 0.47rem 0.6rem;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.task-card,
+.quick-add-card,
+.empty-state {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.task-card {
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.task-card-header h3 {
+  margin: 0;
+  font-size: 1.01rem;
+}
+
+.status-pill {
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.status-pill.pending {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.status-pill.progress {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.status-pill.completed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.task-description,
+.task-due-date {
+  margin: 0;
+  color: #334155;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn,
+.quick-add-card,
+.icon-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: #2563eb;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #eef2ff;
+  color: #1e3a8a;
+}
+
+.danger-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.quick-add-card {
+  min-height: 132px;
+  border-style: dashed;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(580px, 100%);
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.icon-btn {
+  background: #f1f5f9;
+}
+
+.task-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.task-form label {
+  display: grid;
+  gap: 0.28rem;
+  color: #475569;
+  font-size: 0.88rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-size: 0.78rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: end;
+  gap: 0.55rem;
+}
+
+@media (max-width: 700px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
