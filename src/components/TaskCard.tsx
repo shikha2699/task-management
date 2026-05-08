@@ -1,13 +1,19 @@
-import React from "react";
 import { useTasks } from "../context/TaskContext";
+import { TASK_STATUS } from "../context/taskConstants";
+import type { Task } from "../context/taskTypes";
 
-function getStatusClass(status) {
-  if (status === "Completed") return "status-pill completed";
-  if (status === "In Progress") return "status-pill progress";
+interface TaskCardProps {
+  task: Task;
+  onEdit: (task: Task) => void;
+}
+
+function getStatusClass(status: Task["status"]): string {
+  if (status === TASK_STATUS.COMPLETED) return "status-pill completed";
+  if (status === TASK_STATUS.IN_PROGRESS) return "status-pill progress";
   return "status-pill pending";
 }
 
-export default function TaskCard({ task, onEdit }) {
+export default function TaskCard({ task, onEdit }: TaskCardProps) {
   const { deleteTask } = useTasks();
 
   return (
@@ -27,11 +33,7 @@ export default function TaskCard({ task, onEdit }) {
         <button type="button" className="secondary-btn" onClick={() => onEdit(task)}>
           Edit
         </button>
-        <button
-          type="button"
-          className="danger-btn"
-          onClick={() => deleteTask(task.id)}
-        >
+        <button type="button" className="danger-btn" onClick={() => deleteTask(task.id)}>
           Delete
         </button>
       </div>

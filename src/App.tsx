@@ -1,23 +1,24 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import SummaryCards from "./components/SummaryCards";
 import TaskFormModal from "./components/TaskFormModal";
 import TaskToolbar from "./components/TaskToolbar";
 import { TaskProvider } from "./context/TaskContext";
+import type { Task } from "./context/taskTypes";
 import AllTasksPage from "./pages/AllTasksPage";
 import CompletedTasksPage from "./pages/CompletedTasksPage";
 import AppHeader from "./ui/AppHeader";
 
 function DashboardContent() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingTask, setEditingTask] = useState(null);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const openCreateModal = () => {
     setEditingTask(null);
     setIsModalOpen(true);
   };
 
-  const openEditModal = (task) => {
+  const openEditModal = (task: Task) => {
     setEditingTask(task);
     setIsModalOpen(true);
   };
@@ -37,19 +38,12 @@ function DashboardContent() {
       <Routes>
         <Route
           path="/tasks"
-          element={
-            <AllTasksPage 
-              onCreateClick={openCreateModal} 
-              onEditClick={openEditModal} 
-            />}
+          element={<AllTasksPage onCreateClick={openCreateModal} onEditClick={openEditModal} />}
         />
         <Route
           path="/completed"
           element={
-            <CompletedTasksPage
-              onCreateClick={openCreateModal}
-              onEditClick={openEditModal}
-            />
+            <CompletedTasksPage onCreateClick={openCreateModal} onEditClick={openEditModal} />
           }
         />
         <Route path="*" element={<Navigate to="/tasks" replace />} />

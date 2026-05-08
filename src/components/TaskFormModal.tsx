@@ -1,12 +1,20 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useTasks } from "../context/TaskContext";
+import { TASK_STATUS } from "../context/taskConstants";
+import type { Task, TaskErrors, TaskInput, TaskStatus } from "../context/taskTypes";
 
-function getInitialState(task) {
+interface TaskFormModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  editingTask: Task | null;
+}
+
+function getInitialState(task: Task | null): TaskInput {
   if (!task) {
     return {
       title: "",
       description: "",
-      status: "Pending",
+      status: TASK_STATUS.PENDING,
       dueDate: ""
     };
   }
@@ -19,10 +27,10 @@ function getInitialState(task) {
   };
 }
 
-export default function TaskFormModal({ isOpen, onClose, editingTask }) {
+export default function TaskFormModal({ isOpen, onClose, editingTask }: TaskFormModalProps) {
   const { addTask, updateTask, statusOptions } = useTasks();
-  const [formData, setFormData] = useState(getInitialState(editingTask));
-  const [errors, setErrors] = useState({});
+  const [formData, setFormData] = useState<TaskInput>(getInitialState(editingTask));
+  const [errors, setErrors] = useState<TaskErrors>({});
 
   useEffect(() => {
     // Resetting the form on modal mode switch avoids stale values between edits/creates.
@@ -31,19 +39,16 @@ export default function TaskFormModal({ isOpen, onClose, editingTask }) {
   }, [editingTask, isOpen]);
 
   const isEditing = Boolean(editingTask);
-  const modalTitle = useMemo(
-    () => (isEditing ? "Edit Task" : "Create Task"),
-    [isEditing]
-  );
+  const modalTitle = useMemo(() => (isEditing ? "Edit Task" : "Create Task"), [isEditing]);
 
   if (!isOpen) return null;
 
-  const updateField = (field, value) => {
+  const updateField = <K extends keyof TaskInput>(field: K, value: TaskInput[K]) => {
     setFormData((current) => ({ ...current, [field]: value }));
   };
 
-  const validate = () => {
-    const nextErrors = {};
+  const validate = (): boolean => {
+    const nextErrors: TaskErrors = {};
     if (!formData.title.trim()) {
       nextErrors.title = "Title is required.";
     }
@@ -55,11 +60,11 @@ export default function TaskFormModal({ isOpen, onClose, editingTask }) {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validate()) return;
 
-    if (isEditing) {
+    if (isEditing && editingTask) {
       updateTask(editingTask.id, formData);
     } else {
       addTask(formData);
@@ -110,7 +115,7 @@ export default function TaskFormModal({ isOpen, onClose, editingTask }) {
               Status
               <select
                 value={formData.status}
-                onChange={(event) => updateField("status", event.target.value)}
+                onChange={(event) => updateField("status", event.target.value as TaskStatus)}
               >
                 {statusOptions.map((status) => (
                   <option key={status} value={status}>
@@ -127,9 +132,7 @@ export default function TaskFormModal({ isOpen, onClose, editingTask }) {
                 value={formData.dueDate}
                 onChange={(event) => updateField("dueDate", event.target.value)}
               />
-              {errors.dueDate ? (
-                <span className="error-text">{errors.dueDate}</span>
-              ) : null}
+              {errors.dueDate ? <span className="error-text">{errors.dueDate}</span> : null}
             </label>
           </div>
 

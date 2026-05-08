@@ -1,7 +1,12 @@
-import React from "react";
 import { TASK_STATUS, useTasks } from "../context/TaskContext";
 
-function StatCard({ label, count, tone }) {
+interface StatCardProps {
+  label: string;
+  count: number;
+  tone: "pending" | "progress" | "completed";
+}
+
+function StatCard({ label, count, tone }: StatCardProps) {
   return (
     <article className={`stat-card ${tone}`}>
       <p className="stat-label">{label}</p>
@@ -15,11 +20,7 @@ export default function SummaryCards() {
 
   return (
     <section className="summary-grid">
-      <StatCard
-        label={TASK_STATUS.PENDING}
-        count={statusCounts[TASK_STATUS.PENDING]}
-        tone="pending"
-      />
+      <StatCard label={TASK_STATUS.PENDING} count={statusCounts[TASK_STATUS.PENDING]} tone="pending" />
       <StatCard
         label={TASK_STATUS.IN_PROGRESS}
         count={statusCounts[TASK_STATUS.IN_PROGRESS]}

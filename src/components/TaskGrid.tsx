@@ -1,7 +1,13 @@
-import React from "react";
 import TaskCard from "./TaskCard";
+import type { Task } from "../context/taskTypes";
 
-export default function TaskGrid({ tasks, onCreateClick, onEditClick }) {
+interface TaskGridProps {
+  tasks: Task[];
+  onCreateClick: () => void;
+  onEditClick: (task: Task) => void;
+}
+
+export default function TaskGrid({ tasks, onCreateClick, onEditClick }: TaskGridProps) {
   return (
     <section className="task-grid">
       {tasks.map((task) => (

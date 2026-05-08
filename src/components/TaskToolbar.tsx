@@ -1,15 +1,13 @@
-import React from "react";
 import { useTasks } from "../context/TaskContext";
+import type { SortOrder, StatusFilter } from "../context/taskTypes";
 
-export default function TaskToolbar({ onCreateClick }) {
-  const {
-    statusFilter,
-    setStatusFilter,
-    sortOrder,
-    setSortOrder,
-    statusOptions,
-    visibleTasks
-  } = useTasks();
+interface TaskToolbarProps {
+  onCreateClick: () => void;
+}
+
+export default function TaskToolbar({ onCreateClick }: TaskToolbarProps) {
+  const { statusFilter, setStatusFilter, sortOrder, setSortOrder, statusOptions, visibleTasks } =
+    useTasks();
 
   return (
     <section className="toolbar">
@@ -23,7 +21,7 @@ export default function TaskToolbar({ onCreateClick }) {
           Filter
           <select
             value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value)}
+            onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
           >
             <option value="All">All</option>
             {statusOptions.map((status) => (
@@ -38,7 +36,7 @@ export default function TaskToolbar({ onCreateClick }) {
           Sort by due date
           <select
             value={sortOrder}
-            onChange={(event) => setSortOrder(event.target.value)}
+            onChange={(event) => setSortOrder(event.target.value as SortOrder)}
           >
             <option value="asc">Earliest first</option>
             <option value="desc">Latest first</option>

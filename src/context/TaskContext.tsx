@@ -1,10 +1,25 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { STATUS_OPTIONS, TASK_STATUS } from "./taskConstants";
 import { readPersistedTasks, writePersistedTasks } from "./taskPersistence";
+import type { SortOrder, StatusFilter, Task, TaskInput, TaskStatus } from "./taskTypes";
 
-const TaskContext = createContext(null);
+interface TaskContextValue {
+  tasks: Task[];
+  visibleTasks: Task[];
+  statusCounts: Record<TaskStatus, number>;
+  statusFilter: StatusFilter;
+  setStatusFilter: (value: StatusFilter) => void;
+  sortOrder: SortOrder;
+  setSortOrder: (value: SortOrder) => void;
+  addTask: (taskPayload: TaskInput) => void;
+  updateTask: (taskId: string, updatedPayload: TaskInput) => void;
+  deleteTask: (taskId: string) => void;
+  statusOptions: TaskStatus[];
+}
 
-const createSeedTasks = () => [
+const TaskContext = createContext<TaskContextValue | null>(null);
+
+const createSeedTasks = (): Task[] => [
   {
     id: crypto.randomUUID(),
     title: "Draft sprint goals",
@@ -28,46 +43,45 @@ const createSeedTasks = () => [
   }
 ];
 
-function getInitialTasks() {
+function getInitialTasks(): Task[] {
   return readPersistedTasks({ fallbackTasks: createSeedTasks() });
 }
 
-export function TaskProvider({ children }) {
-  const [tasks, setTasks] = useState(getInitialTasks);
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [sortOrder, setSortOrder] = useState("asc");
+interface TaskProviderProps {
+  children: ReactNode;
+}
+
+export function TaskProvider({ children }: TaskProviderProps) {
+  const [tasks, setTasks] = useState<Task[]>(getInitialTasks);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("All");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
 
   useEffect(() => {
     writePersistedTasks(tasks);
   }, [tasks]);
 
-  const addTask = (taskPayload) => {
+  const addTask = (taskPayload: TaskInput) => {
     // Keeping logs explicit helps trace data flow while debugging task mutations.
     console.debug("[TaskContext] addTask called", taskPayload);
-    setTasks((currentTasks) => [
-      ...currentTasks,
-      { ...taskPayload, id: crypto.randomUUID() }
-    ]);
+    setTasks((currentTasks) => [...currentTasks, { ...taskPayload, id: crypto.randomUUID() }]);
   };
 
-  const updateTask = (taskId, updatedPayload) => {
+  const updateTask = (taskId: string, updatedPayload: TaskInput) => {
     // This targeted log helps identify stale IDs or incorrectly shaped updates.
     console.debug("[TaskContext] updateTask called", { taskId, updatedPayload });
     setTasks((currentTasks) =>
-      currentTasks.map((task) =>
-        task.id === taskId ? { ...task, ...updatedPayload } : task
-      )
+      currentTasks.map((task) => (task.id === taskId ? { ...task, ...updatedPayload } : task))
     );
   };
 
-  const deleteTask = (taskId) => {
+  const deleteTask = (taskId: string) => {
     // Deletion is irreversible in UI, so logging is useful during support/debug.
     console.debug("[TaskContext] deleteTask called", { taskId });
     setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
   };
 
-  const statusCounts = useMemo(() => {
-    const counts = {
+  const statusCounts = useMemo<Record<TaskStatus, number>>(() => {
+    const counts: Record<TaskStatus, number> = {
       [TASK_STATUS.PENDING]: 0,
       [TASK_STATUS.IN_PROGRESS]: 0,
       [TASK_STATUS.COMPLETED]: 0
@@ -80,9 +94,7 @@ export function TaskProvider({ children }) {
 
   const visibleTasks = useMemo(() => {
     const filteredTasks =
-      statusFilter === "All"
-        ? tasks
-        : tasks.filter((task) => task.status === statusFilter);
+      statusFilter === "All" ? tasks : tasks.filter((task) => task.status === statusFilter);
 
     return [...filteredTasks].sort((a, b) => {
       const aTime = new Date(a.dueDate).getTime();
@@ -91,7 +103,7 @@ export function TaskProvider({ children }) {
     });
   }, [tasks, statusFilter, sortOrder]);
 
-  const value = {
+  const value: TaskContextValue = {
     tasks,
     visibleTasks,
     statusCounts,
@@ -108,7 +120,7 @@ export function TaskProvider({ children }) {
   return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
 }
 
-export function useTasks() {
+export function useTasks(): TaskContextValue {
   const context = useContext(TaskContext);
   if (!context) {
     throw new Error("useTasks must be used within TaskProvider");
