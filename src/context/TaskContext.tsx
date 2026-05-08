@@ -81,7 +81,7 @@ export function TaskProvider({ children }: TaskProviderProps) {
   };
 
   const statusCounts = useMemo<Record<TaskStatus, number>>(() => {
-    const counts: Record<TaskStatus, number> = {
+    const counts: Record<string, number> = {
       [TASK_STATUS.PENDING]: 0,
       [TASK_STATUS.IN_PROGRESS]: 0,
       [TASK_STATUS.COMPLETED]: 0
